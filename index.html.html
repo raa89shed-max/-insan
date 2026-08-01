@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة إنسان | الملف الطبي الذكي والرعاية المتكاملة</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts (Tajawal) -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <!-- QR Code Generator Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            dark: '#0f172a',
+                            gold: '#d97706'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { font-family: 'Tajawal', sans-serif; background-color: #f8fafc; color: #1e293b; scroll-behavior: smooth; }
+        .glass-nav { backdrop-filter: blur(16px); background: rgba(255, 255, 255, 0.88); }
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            top: 28px; bottom: 0; right: 19px;
+            width: 3px;
+            background: #cbd5e1;
+        }
+        .card-shadow { box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.05); }
+        @media print {
+            header, footer, .no-print { display: none !important; }
+            body { background: white; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen flex flex-col justify-between">
+
+    <!-- Header / Navigation Bar -->
+    <header class="sticky top-0 z-50 glass-nav border-b border-slate-100 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="switchSection('hero')">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-700 to-brand-500 flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-brand-500/20">
+                    إ
+                </div>
+                <div>
+                    <span class="text-2xl font-black tracking-tight text-slate-900">إنسان</span>
+                    <span class="block text-xs text-brand-600 font-semibold tracking-widest uppercase">INSAN MEDICAL</span>
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex items-center gap-8 font-medium text-slate-600">
+                <button onclick="switchSection('hero')" class="hover:text-brand-600 transition">الرئيسية</button>
+                <button onclick="switchSection('patient-portal')" class="hover:text-brand-600 transition">السجل الطبي</button>
+                <button onclick="switchSection('doctors')" class="hover:text-brand-600 transition">دليل الأطباء</button>
+                <button onclick="switchSection('booking')" class="hover:text-brand-600 transition">حجز موعد</button>
+            </nav>
+
+            <!-- Actions -->
+            <div class="flex items-center gap-3">
+                <button onclick="openAuthModal('patient')" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-bold hover:bg-slate-200 transition">
+                    <i class="fa-solid fa-user-injured ml-1.5"></i> دخول المريض
+                </button>
+                <button onclick="openAuthModal('doctor')" class="px-4 py-2.5 rounded-xl bg-brand-600 text-white text-sm font-bold shadow-md shadow-brand-600/20 hover:bg-brand-700 transition">
+                    <i class="fa-solid fa-user-md ml-1.5"></i> بوابة الطبيب
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow">
+
+        <!-- 1. Hero Section -->
+        <section id="hero" class="relative overflow-hidden py-16 lg:py-24 bg-gradient-to-b from-slate-900 to-brand-dark text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-semibold">
+                            <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+                            منصة الرعاية الصحية الرقمية الموحدة
+                        </div>
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight">
+                            سجلك الطبي الشامل معك <span class="text-transparent bg-clip-text bg-gradient-to-l from-brand-500 to-teal-200">أينما تكون</span>
+                        </h1>
+                        <p class="text-slate-300 text-lg leading-relaxed font-light">
+                            منصة "إنسان" توفر لكل مريض سجلًا طبيًا رقميًا مشفرًا يحتوي على كافّة التحاليل، الوصفات، وتاريخ الجلسات، مع إمكانية الوصول السريع عبر رمز الباركود الذكي للأطباء.
+                        </p>
+                        <div class="flex flex-wrap gap-4 pt-4">
+                            <button onclick="openAuthModal('patient')" class="px-8 py-4 rounded-xl bg-brand-500 text-slate-900 font-bold hover:bg-brand-400 transition shadow-lg shadow-brand-500/25">
+                                إنشاء سجل طبي جديد
+                            </button>
+                            <button onclick="switchSection('doctors')" class="px-8 py-4 rounded-xl border border-slate-700 text-white font-bold hover:bg-slate-800 transition">
+                                استعراض الأطباء والعيادات
+                            </button>
+                        </div>
+                    </div>
+                    <div class="relative flex justify-center">
+                        <div class="w-full max-w-md bg-white/5 border border-white/10 backdrop-blur-xl p-6 rounded-3xl card-shadow text-slate-100 space-y-4">
+                            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-12 h-12 rounded-full bg-brand-500/20 border border-brand-500/40 flex items-center justify-center text-brand-400 font-bold text-xl">
+                                        أ
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold">أحمد محمد الخالدي</h3>
+                                        <p class="text-xs text-slate-400">معرّف المريض: #INS-8942</p>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-semibold">نشط</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-3 text-center py-2">
+                                <div class="bg-white/5 p-3 rounded-xl border border-white/5">
+                                    <span class="block text-xs text-slate-400">العمر</span>
+                                    <span class="font-bold text-sm">34 سنة</span>
+                                </div>
+                                <div class="bg-white/5 p-3 rounded-xl border border-white/5">
+                                    <span class="block text-xs text-slate-400">الطول</span>
+                                    <span class="font-bold text-sm">178 سم</span>
+                                </div>
+                                <div class="bg-white/5 p-3 rounded-xl border border-white/5">
+                                    <span class="block text-xs text-slate-400">الوزن</span>
+                                    <span class="font-bold text-sm">76 كغم</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between bg-brand-500/10 p-3.5 rounded-xl border border-brand-500/20 text-xs text-brand-300">
+                                <span><i class="fa-solid fa-bell ml-1"></i> تذكير الدواء القادم:</span>
+                                <span class="font-bold text-white">8:00 مساءً (أوميبرازول)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Patient Profile & Medical Record Section -->
+        <section id="patient-portal" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+                <div>
+                    <h2 class="text-3xl font-bold text-slate-900">الملف الطبي الشامل</h2>
+                    <p class="text-slate-500 text-sm mt-1">عرض كافّة الفحوصات، المواعيد، والأدوية المرتبطة بحسابك</p>
+                </div>
+                <button onclick="window.print()" class="no-print px-4 py-2 bg-slate-200 text-slate-700 rounded-lg text-sm font-semibold hover:bg-slate-300 transition">
+                    <i class="fa-solid fa-print ml-1"></i> طباعة السجل
+                </button>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Patient Card & QR Code -->
+                <div class="space-y-6">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 card-shadow text-center">
+                        <div class="w-24 h-24 rounded-full bg-brand-100 border-4 border-brand-500 text-brand-700 font-extrabold text-3xl flex items-center justify-center mx-auto mb-4">
+                            أ.م
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900">أحمد محمد علي</h3>
+                        <p class="text-xs text-slate-500 mt-1">رقم الهاتف: 07701234567</p>
+
+                        <div class="grid grid-cols-3 gap-2 my-6 text-center border-y border-slate-100 py-4">
+                            <div>
+                                <span class="block text-xs text-slate-400">العمر</span>
+                                <span class="font-bold text-slate-800 text-sm">34 سنة</span>
+                            </div>
+                            <div>
+                                <span class="block text-xs text-slate-400">الطول التقريبي</span>
+                                <span class="font-bold text-slate-800 text-sm">178 سم</span>
+                            </div>
+                            <div>
+                                <span class="block text-xs text-slate-400">الوزن التقريبي</span>
+                                <span class="font-bold text-slate-800 text-sm">75 كغم</span>
+                            </div>
+                        </div>
+
+                        <!-- Barcode / QR Code Box -->
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                            <p class="text-xs font-bold text-slate-600 mb-3"><i class="fa-solid fa-qrcode ml-1"></i> رمز الباركود للمسح الطبي السريع</p>
+                            <div id="qrcode" class="flex justify-center my-2"></div>
+                            <p class="text-[11px] text-slate-400 mt-2">يمكن للطبيب والمستشفى مسح هذا الرمز للوصول المباشر للملف</p>
+                        </div>
+                    </div>
+
+                    <!-- Medication Reminder Card -->
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 card-shadow">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="font-bold text-slate-900"><i class="fa-solid fa-pills text-brand-600 ml-2"></i>جدول الأدوية والتذكيرات</h4>
+                            <span class="text-xs bg-brand-50 text-brand-700 font-bold px-2.5 py-1 rounded-full">نشط</span>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="p-3 bg-slate-50 rounded-xl border border-slate-100 flex items-center justify-between">
+                                <div>
+                                    <h5 class="font-bold text-slate-800 text-sm">أوميبرازول (Omeprazole)</h5>
+                                    <p class="text-xs text-slate-500">كبسولة واحدة قبل الطعام</p>
+                                </div>
+                                <span class="text-xs bg-amber-100 text-amber-800 px-2 py-1 rounded font-bold"><i class="fa-regular fa-clock ml-1"></i> 8:00 ص</span>
+                            </div>
+                            <div class="p-3 bg-slate-50 rounded-xl border border-slate-100 flex items-center justify-between">
+                                <div>
+                                    <h5 class="font-bold text-slate-800 text-sm">باراسيتامول (Paracetamol)</h5>
+                                    <p class="text-xs text-slate-500">عند الحاجة - مسكن ألم</p>
+                                </div>
+                                <span class="text-xs bg-emerald-100 text-emerald-800 px-2 py-1 rounded font-bold"><i class="fa-solid fa-check ml-1"></i> تم الأخذ</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chronological Timeline of Medical Visits -->
+                <div class="lg:col-span-2 bg-white p-6 rounded-2xl border border-slate-200 card-shadow">
+                    <h3 class="text-xl font-bold text-slate-900 mb-6 pb-3 border-b border-slate-100">
+                        <i class="fa-solid fa-clock-rotate-left text-brand-600 ml-2"></i>السجل الطبي الزمني (مرتب حسب التاريخ)
+                    </h3>
+
+                    <div class="relative timeline-line space-y-8 pr-2">
+                        
+                        <!-- Visit Entry 1 -->
+                        <div class="relative pr-8">
+                            <div class="absolute right-3 top-1 w-4 h-4 rounded-full bg-brand-600 ring-4 ring-brand-100"></div>
+                            <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200">
+                                <div class="flex flex-wrap justify-between items-start gap-2 mb-3">
+                                    <div>
+                                        <h4 class="font-bold text-slate-900 text-base">استشارة طب العظام والمفاصل</h4>
+                                        <p class="text-xs text-brand-700 font-semibold"><i class="fa-solid fa-user-md ml-1"></i> د. عمر الفاروق - استشاري العظام</p>
+                                    </div>
+                                    <span class="text-xs bg-slate-200 text-slate-700 font-bold px-3 py-1 rounded-full">
+                                        <i class="fa-regular fa-calendar ml-1"></i> 2026-07-28 | 10:30 صباحاً
+                                    </span>
+                                </div>
+
+                                <div class="text-xs text-slate-600 space-y-2 border-y border-slate-200/60 py-3 my-3">
+                                    <p><strong class="text-slate-800">الموقع والعيادة:</strong> الموصل - حي الزهور - مجمع الشفاء الطبي</p>
+                                    <p><strong class="text-slate-800">رقم هاتف الطبيب:</strong> 07709876543</p>
+                                    <p><strong class="text-slate-800">التشخيص:</strong> التهاب أوتار خفيف في مفصل القدم اليمنى بسبب المجهود البدني.</p>
+                                </div>
+
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="text-xs font-bold text-slate-500">المستندات والتحاليل المرفقة:</span>
+                                    <a href="#" class="px-2.5 py-1 bg-white border border-slate-300 rounded text-xs text-slate-700 hover:bg-slate-100">
+                                        <i class="fa-solid fa-file-pdf text-red-500 ml-1"></i> الأشعة السينية (X-Ray).pdf
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Visit Entry 2 -->
+                        <div class="relative pr-8">
+                            <div class="absolute right-3 top-1 w-4 h-4 rounded-full bg-slate-400 ring-4 ring-slate-100"></div>
+                            <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200">
+                                <div class="flex flex-wrap justify-between items-start gap-2 mb-3">
+                                    <div>
+                                        <h4 class="font-bold text-slate-900 text-base">فحوصات الدم الدورية والجهاز الهضمي</h4>
+                                        <p class="text-xs text-brand-700 font-semibold"><i class="fa-solid fa-user-md ml-1"></i> د. سارة العبيدي - أخصائية الباطنية</p>
+                                    </div>
+                                    <span class="text-xs bg-slate-200 text-slate-700 font-bold px-3 py-1 rounded-full">
+                                        <i class="fa-regular fa-calendar ml-1"></i> 2026-05-14 | 04:15 مساءً
+                                    </span>
+                                </div>
+
+                                <div class="text-xs text-slate-600 space-y-2 border-y border-slate-200/60 py-3 my-3">
+                                    <p><strong class="text-slate-800">الموقع والعيادة:</strong> بغداد - الحارثية - شارع الكندي</p>
+                                    <p><strong class="text-slate-800">رقم هاتف الطبيب:</strong> 07801122334</p>
+                                    <p><strong class="text-slate-800">التشخيص:</strong> ارتجاع مريئي بسيط وتوصية بنظام غذائي متوازن.</p>
+                                </div>
+
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="text-xs font-bold text-slate-500">المستندات والتحاليل المرفقة:</span>
+                                    <a href="#" class="px-2.5 py-1 bg-white border border-slate-300 rounded text-xs text-slate-700 hover:bg-slate-100">
+                                        <i class="fa-solid fa-vial text-teal-600 ml-1"></i> تحليل الدم الشامل CBC.pdf
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Doctors Directory Section -->
+        <section id="doctors" class="py-12 bg-slate-100/70 border-y border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <h2 class="text-3xl font-extrabold text-slate-900">دليل الأطباء والعيادات المعتمدة</h2>
+                    <p class="text-slate-500 text-sm mt-2">يمكن للأطباء الانضمام وحجز الجلسات المباشرة للمراجعين</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- Doctor 1 -->
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 card-shadow hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-16 h-16 rounded-2xl bg-brand-50 border border-brand-200 flex items-center justify-center text-brand-600 font-bold text-2xl">
+                                    <i class="fa-solid fa-user-doctor"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-lg text-slate-900">د. علي الحسيني</h3>
+                                    <p class="text-xs text-brand-600 font-bold">استشاري أمراض القلب والأوعية</p>
+                                </div>
+                            </div>
+                            <div class="text-xs text-slate-600 space-y-2 mb-6">
+                                <p><i class="fa-solid fa-location-dot text-slate-400 ml-1.5"></i> الموصل - شارع النجفي</p>
+                                <p><i class="fa-solid fa-phone text-slate-400 ml-1.5"></i> 07700001122</p>
+                            </div>
+                        </div>
+                        <button onclick="selectDoctorAndBook('د. علي الحسيني (القلب والأوعية)')" class="w-full py-2.5 rounded-xl bg-slate-900 text-white font-bold text-xs hover:bg-brand-600 transition">
+                            حجز موعد جلسة
+                        </button>
+                    </div>
+
+                    <!-- Doctor 2 -->
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 card-shadow hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-16 h-16 rounded-2xl bg-brand-50 border border-brand-200 flex items-center justify-center text-brand-600 font-bold text-2xl">
+                                    <i class="fa-solid fa-user-doctor"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-lg text-slate-900">د. مريم الفاضل</h3>
+                                    <p class="text-xs text-brand-600 font-bold">أخصائية الأطفال والحديثي الولادة</p>
+                                </div>
+                            </div>
+                            <div class="text-xs text-slate-600 space-y-2 mb-6">
+                                <p><i class="fa-solid fa-location-dot text-slate-400 ml-1.5"></i> أربيل - طريق 60 متري</p>
+                                <p><i class="fa-solid fa-phone text-slate-400 ml-1.5"></i> 07509998877</p>
+                            </div>
+                        </div>
+                        <button onclick="selectDoctorAndBook('د. مريم الفاضل (الأطفال)')" class="w-full py-2.5 rounded-xl bg-slate-900 text-white font-bold text-xs hover:bg-brand-600 transition">
+                            حجز موعد جلسة
+                        </button>
+                    </div>
+
+                    <!-- Doctor 3 -->
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 card-shadow hover:-translate-y-1 transition duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="w-16 h-16 rounded-2xl bg-brand-50 border border-brand-200 flex items-center justify-center text-brand-600 font-bold text-2xl">
+                                    <i class="fa-solid fa-user-doctor"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-lg text-slate-900">د. عمر الفاروق</h3>
+                                    <p class="text-xs text-brand-600 font-bold">جراحة العظام والمفاصل والفقرات</p>
+                                </div>
+                            </div>
+                            <div class="text-xs text-slate-600 space-y-2 mb-6">
+                                <p><i class="fa-solid fa-location-dot text-slate-400 ml-1.5"></i> الموصل - حي الزهور</p>
+                                <p><i class="fa-solid fa-phone text-slate-400 ml-1.5"></i> 07709876543</p>
+                            </div>
+                        </div>
+                        <button onclick="selectDoctorAndBook('د. عمر الفاروق (العظام والمفاصل)')" class="w-full py-2.5 rounded-xl bg-slate-900 text-white font-bold text-xs hover:bg-brand-600 transition">
+                            حجز موعد جلسة
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Appointment Booking Section -->
+        <section id="booking" class="py-12 max-w-3xl mx-auto px-4">
+            <div class="bg-white p-8 rounded-3xl border border-slate-200 card-shadow">
+                <h2 class="text-2xl font-bold text-slate-900 mb-2 text-center">حجز جلسة معاينة طبية</h2>
+                <p class="text-xs text-slate-500 text-center mb-6">قم بتعبئة التفاصيل وسيتم مزامنة الموعد تلقائيًا مع سجلك الطبي</p>
+
+                <form onsubmit="handleBooking(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">اختر الطبيب أو الاختصاص</label>
+                        <select id="doctor-select" required class="w-full p-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 outline-none">
+                            <option value="">-- حدد الطبيب --</option>
+                            <option value="د. علي الحسيني (القلب والأوعية)">د. علي الحسيني (القلب والأوعية)</option>
+                            <option value="د. مريم الفاضل (الأطفال)">د. مريم الفاضل (الأطفال)</option>
+                            <option value="د. عمر الفاروق (العظام والمفاصل)">د. عمر الفاروق (العظام والمفاصل)</option>
+                        </select>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">تاريخ الموعد</label>
+                            <input type="date" required class="w-full p-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">الوقت المناسب</label>
+                            <input type="time" required class="w-full p-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 outline-none">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">ملاحظات أولية أو أعراض تشكو منها</label>
+                        <textarea rows="3" placeholder="اكتب نبذة مختصرة للطبيب..." class="w-full p-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 outline-none"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-brand-600 text-white font-bold text-sm hover:bg-brand-700 transition">
+                        تأكيد حجز الموعد
+                    </button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Authentication Modal (Patient / Doctor) -->
+    <div id="auth-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 relative card-shadow animate-fadeIn">
+            <button onclick="closeAuthModal()" class="absolute left-5 top-5 text-slate-400 hover:text-slate-600">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+
+            <h3 id="modal-title" class="text-xl font-bold text-slate-900 mb-1">تسجيل الدخول</h3>
+            <p class="text-xs text-slate-500 mb-6">أدخل رقم الهاتف ورمز المرور الخاص بك</p>
+
+            <form onsubmit="handleAuthSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">رقم الهاتف</label>
+                    <input type="tel" placeholder="07XXXXXXXXX" required class="w-full p-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">رمز المرور (PIN)</label>
+                    <input type="password" placeholder="••••" required class="w-full p-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-brand-500 outline-none">
+                </div>
+
+                <div id="extra-patient-fields" class="space-y-3 pt-2 border-t border-slate-100 hidden">
+                    <p class="text-xs font-bold text-brand-700">معلومات الملف الطبي الأولية:</p>
+                    <input type="text" placeholder="الاسم الثلاثي" class="w-full p-2.5 rounded-lg border border-slate-300 text-xs">
+                    <div class="grid grid-cols-3 gap-2">
+                        <input type="number" placeholder="العمر" class="w-full p-2 rounded-lg border border-slate-300 text-xs">
+                        <input type="text" placeholder="الطول (سم)" class="w-full p-2 rounded-lg border border-slate-300 text-xs">
+                        <input type="text" placeholder="الوزن (كغم)" class="w-full p-2 rounded-lg border border-slate-300 text-xs">
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-xl bg-brand-600 text-white font-bold text-sm hover:bg-brand-700 transition">
+                    متابعة الدخول
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 text-center space-y-3">
+            <p class="text-sm font-bold text-slate-200">منصة إنسان للخدمات الطبية الرقمية © 2026</p>
+            <p class="text-xs text-slate-500">تم إنشاؤها لضمان حفظ واستمرارية السجلات الطبية للأطباء والمرضى بسهولة وأمان.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Functions -->
+    <script>
+        // Initialize Dynamic QR Code for Patient Barcode
+        window.addEventListener('load', function() {
+            const qrContainer = document.getElementById("qrcode");
+            if(qrContainer) {
+                qrContainer.innerHTML = '';
+                new QRCode(qrContainer, {
+                    text: "https://insan-health.org/patient/INS-8942",
+                    width: 120,
+                    height: 120,
+                    colorDark : "#0f172a",
+                    colorLight : "#ffffff"
+                });
+            }
+        });
+
+        function openAuthModal(role) {
+            const modal = document.getElementById('auth-modal');
+            const title = document.getElementById('modal-title');
+            const extra = document.getElementById('extra-patient-fields');
+
+            modal.classList.remove('hidden');
+            if(role === 'patient') {
+                title.innerText = 'تسجيل دخول / حساب مريض جديد';
+                extra.classList.remove('hidden');
+            } else {
+                title.innerText = 'بوابة الأطباء والمستشفيات';
+                extra.classList.add('hidden');
+            }
+        }
+
+        function closeAuthModal() {
+            document.getElementById('auth-modal').classList.add('hidden');
+        }
+
+        function handleAuthSubmit(e) {
+            e.preventDefault();
+            alert('تم تسجيل الدخول بنجاح! تم ربط سجلك الطبي بالمنصة.');
+            closeAuthModal();
+        }
+
+        function handleBooking(e) {
+            e.preventDefault();
+            alert('تم تأكيد حجز الموعد بنجاح، وتمت إضافته إلى تذكيرات سجلك الطبي!');
+            e.target.reset();
+        }
+
+        function selectDoctorAndBook(doctorName) {
+            const select = document.getElementById('doctor-select');
+            if(select) {
+                select.value = doctorName;
+            }
+            switchSection('booking');
+        }
+
+        function switchSection(id) {
+            document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
